@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study and practice: research, AI and web</title>
+<meta name="claude:search" content="A study site with lessons and practice pages on research skills, generative AI and web development. Readers study, answer tasks, open hints and model answers, try HTML in a live editor and track progress.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#14213d;--soft:#4a5670;--main:#0f6e64;--on:#fff;--mark:#ffe3a3;--line:#d5dde5;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101827;--card:#1a2438;--ink:#eef2f8;--soft:#b3bfd3;--main:#5cc8b8;--on:#08201d;--mark:#5a4512;--line:#31405c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101827;--card:#1a2438;--ink:#eef2f8;--soft:#b3bfd3;--main:#5cc8b8;--on:#08201d;--mark:#5a4512;--line:#31405c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header div,main{max-width:680px;margin:auto;padding:12px 16px}
+header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+progress{width:96px;accent-color:var(--main)}
+h1{font-size:36px;line-height:1.15;margin:32px 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 8px;text-wrap:balance}
+p{margin:8px 0;text-wrap:pretty}
+.soft{color:var(--soft)}
+.q{background:var(--mark);border-radius:12px;padding:16px;font-size:20px;font-weight:600;line-height:1.45;margin:24px 0 8px}
+button,.go{font:600 16px Manrope,system-ui,sans-serif;border:0;border-radius:8px;background:var(--main);color:var(--on);padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:24px 0}
+.ex{border-radius:8px;background:var(--bg);padding:12px}
+textarea{width:100%;min-height:96px;margin:8px 0;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--main)}
+label{display:flex;gap:8px;align-items:center;margin-top:16px;font-weight:600}
+input{width:20px;height:20px;accent-color:var(--main)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+header div{flex-wrap:wrap}
+nav a,.tabs a{color:var(--main);font-weight:600;text-decoration:none;padding:8px 12px;border-radius:8px;display:inline-block}
+a[aria-current]{background:var(--main);color:var(--on)}
+iframe{width:100%;height:220px;background:#fff;border:1px solid var(--line);border-radius:8px}
+#code{font:14px/1.5 ui-monospace,monospace;min-height:180px}
+.vid{display:block;height:auto;aspect-ratio:16/9;margin-top:12px;background:#000}
+</style>
+</head>
+<body>
+<header><div><strong>Study and practice</strong><nav id="nav"></nav></div></header>
+<main id="view"></main>
+<script>
+// ===== ADD YOUR VIDEOS AND TEXT HERE =====
+// "research-1" means Research, lesson 1.
+// Paste a YouTube link between the quotes. Write text between the backticks.
+const EXTRA = {
+"research-1": {video: "", text: ``},
+"research-2": {video: "", text: ``},
+"research-3": {video: "", text: ``},
+"research-4": {video: "", text: ``},
+"research-5": {video: "", text: ``},
+"research-6": {video: "", text: ``},
+"research-7": {video: "", text: ``},
+"research-8": {video: "", text: ``},
+"ai-1": {video: "", text: ``},
+"ai-2": {video: "", text: ``},
+"ai-3": {video: "", text: ``},
+"ai-4": {video: "", text: ``},
+"ai-5": {video: "", text: ``},
+"ai-6": {video: "", text: ``},
+"web-1": {video: "", text: ``},
+"web-2": {video: "", text: ``},
+"web-3": {video: "", text: ``},
+"web-4": {video: "", text: ``},
+"web-5": {video: "", text: ``},
+"web-6": {video: "", text: ``},
+};
+// ===== END OF YOUR PART =====
+const R=[["Ask a focused question","A good question says what you study, who or where, and over what time. You must be able to answer it with evidence you can collect.","The sharpened question above can be studied with visits, records and interviews.","Make this focused: “Why do students drop out?”","Name the group, the place and the time.","“What factors are linked to girls leaving school between grades 5 and 8 in one woreda over the past three years?”"],
+["Find and judge sources","Search with a few key terms and their synonyms. Favour peer reviewed studies and official reports. Ask who wrote it, how they know, and when.","Try “rural water point functionality”, “community management” and “Ethiopia”.","A blog says 90% of water projects fail but gives no source. What do you do?","Follow the number back to where it began.","Look for the original study and check how, where and when “fail” was measured. If you cannot find it, do not cite it."],
+["Choose a design","Let the question pick the method. Surveys show how common something is. Comparisons show what differs. Interviews explore why and how.","Compare working and broken water points, then interview their committees.","You want to know why farmers stopped using a new seed. What do you do first?","Are you asking how many, or why?","Start with interviews or group discussions to find the reasons. A later survey can show how common each one is."],
+["Collect data with care","Explain your purpose, ask for consent, protect names and let people stop at any time. Test your questions before you use them.","Try the committee interview guide with two people first and fix unclear wording.","Fix this: “Don’t you agree the new committee is doing a great job?”","Does the wording push one answer?","“How would you describe the work of the new committee?”"],
+["Analyse honestly","Look for patterns and for cases that do not fit. A link between two things does not prove that one caused the other.","Water points that collect fees may work more often, but they may also be newer.","Villages with more training get better results. Give another explanation.","Who gets chosen for training?","Stronger or easier to reach villages may be trained more often, and might do better anyway."],
+["Write it clearly","Give each paragraph one idea: your claim, the evidence, what it means and its limit. Use short sentences.","“Water points that collected fees worked more often. Fees may pay for repairs, but these points were also newer.”","Rewrite: “It is observed that there is a need for the utilisation of feedback.”","Say who should do what.","“Project teams should use feedback.” Then say when and why."],
+["Review the literature","Group studies by theme, not one by one. Note where they agree, disagree and leave gaps. Then sketch how your factors may link to the outcome.","Themes: fees, training, spare parts. Framework: management practices shape functionality.","Two studies disagree about whether training helps. What do you write?","Compare who, where and how.","Report both, explain how their settings or measures differ, and say what is still unknown."],
+["Choose a sample","Say who you want to learn about, then how you will pick them. Random samples support general claims. Purposive samples give depth.","List all water points, then pick some at random from working and broken groups.","You interview only committees near the main road. What is the problem?","Who is missing?","Remote communities are left out, so results may not apply to them. Include sites at different distances."]];
+const AI=[
+["What generative AI is","It creates text, images or code by predicting from patterns learned in training. It can sound sure and still be wrong.","A chatbot drafting a meeting summary.","Name one task it suits and one it should not decide alone.","Think about the cost of an error.","Suits drafting an outline. It should not decide alone who receives aid."],
+["Write a good prompt","State the task, context, audience and format.","“Summarise these notes for a district officer in five bullet points.”","Improve: “Write about monitoring.”","Who is it for, and how long?","“Explain project monitoring to new field staff in 150 words, with one example.”"],
+["Show examples and refine","One or two examples show the style you want. Then give specific feedback.","“Follow this sample indicator: share of water points working.”","The answer is too general. What do you send next?","Say what is missing.","“Use a rural water project, name two indicators and remove the introduction.”"],
+["Check the output","Verify facts, numbers and references against original sources.","Search for every cited study before you use it.","AI gives you a perfect statistic with a reference. What do you do?","The reference may not exist.","Open the source, confirm the figure and its context, or leave it out."],
+["Protect people and data","Do not paste names or private data into a tool without permission. Say when you used AI if the rules require it.","Replace names with codes such as P1 and P2.","You have interview notes with names. How do you prepare them?","Remove anything that identifies someone.","Check you may use the tool, then remove names, places and other identifying details."],
+["Keep your own thinking","Draft your view first, then ask AI to question it.","“List weaknesses in my argument. Do not rewrite it.”","Write a prompt that helps you learn instead of doing the work.","Ask for hints or questions.","“Ask me three questions about my research design, one at a time.”"]];
+const WEB=[
+["How the web works","A browser asks a server for files and shows them. HTML gives structure, CSS style and JavaScript behaviour.","Opening a link sends a request and receives a page.","Which of the three would change a text colour?","It is about appearance.","CSS."],
+["HTML structure","Tags describe content. Use headings in order and give images alt text.","<h1>My study</h1> <p>About water.</p>","Write a list with two items.","Use ul and li.","<ul><li>Question</li><li>Method</li></ul>"],
+["CSS style","A rule selects elements and sets properties.","h1 { color: teal; }","Make all paragraphs 18px.","The selector is p.","p { font-size: 18px; }"],
+["Layouts for phones","Use flexible widths and test on a small screen.","img { max-width: 100%; }","Place cards in a row that wraps.","Try flexbox.",".cards { display: flex; flex-wrap: wrap; gap: 16px; }"],
+["JavaScript actions","Code can respond to clicks and change the page.","<button onclick=\"this.textContent='Saved'\">Save</button>","Make a button show the word Hello when clicked.","Set textContent.","<button onclick=\"this.textContent='Hello'\">Greet</button>"],
+["Publish your site","Put your files on a web host, then test every link. Never put passwords in page code.","Name the first file index.html.","List two checks before sharing a site.","Think of phones and links.","It reads well on a phone, and every link works."]];
+const T={
+research:{name:"Research",intro:"Go from a wide question to a clear report.",L:R,o:[0,1,6,2,7,3,4,5],p:""},
+ai:{name:"Generative AI",intro:"Prompt well, check results and use AI responsibly.",L:AI,o:[0,1,2,3,4,5],p:"ai-"},
+web:{name:"Web development",intro:"Build a simple page with HTML, CSS and JavaScript.",L:WEB,o:[0,1,2,3,4,5],p:"web-"}};
+const Q=[["Why do water points fail?","This question is too wide to study."],["Why do rural water points in one district stop working?","Better: it names a place and a kind of water point."],["Which community management practices are linked to rural water points in one district still working after three years?","Focused: it says what you compare, where, and how you judge success."]];
+const $=id=>document.getElementById(id);
+const load=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const done=t=>t.o.filter(i=>load(t.p+"d"+i)==="1").length+" of "+t.o.length+" tasks done";
+const cur=b=>b?' aria-current="page"':"";
+const media=key=>{const x=EXTRA[key]||{},id=((x.video||"").match(/(?:youtu\.be\/|v=|shorts\/|live\/|embed\/)([\w-]{11})/)||[])[1];return (id?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${id}" title="Lesson video" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:"")+(x.text?`<p style="white-space:pre-line">${esc(x.text)}</p>`:"")};
+function show(){
+const [k,m]=location.hash.slice(1).split("-"),t=T[k],pr=m==="practice";
+$("nav").innerHTML=[["home","Home"],["research","Research"],["ai","AI"],["web","Web"]].map(([h,n])=>`<a href="#${h}"${cur((t?k:"home")===h)}>${n}</a>`).join("");
+let h="";
+if(!t){h=`<h1>Study a skill, then practise it</h1>`+Object.entries(T).map(([key,x])=>`<section><h2>${x.name}</h2><p>${x.intro}</p><p class="soft">${done(x)}</p><a class="go" href="#${key}">Study</a> <a class="go" href="#${key}-practice">Practise</a></section>`).join("")}
+else{h=`<h1>${t.name}</h1><p class="tabs"><a href="#${k}"${cur(!pr)}>Study</a> <a href="#${k}-practice"${cur(pr)}>Practice</a></p>`;
+if(k==="research"&&!pr)h+=`<div class="q" id="q" aria-live="polite">${Q[0][0]}</div><p class="soft" id="why">${Q[0][1]}</p><button id="sharp">Sharpen this question</button>`;
+if(pr)h+=`<p class="soft" id="count">${done(t)}</p>`;
+if(k==="web"&&pr)h+=`<section><h2>Live editor</h2><p>Change the code and watch the result.</p><textarea id="code" spellcheck="false" aria-label="Code editor"></textarea><iframe id="out" sandbox="allow-scripts" title="Result"></iframe></section>`;
+h+=t.o.map((i,n)=>{const l=t.L[i].map(esc),id=t.p+"a"+i;return `<section><h2>${n+1}. ${l[0]}</h2>`+(pr?`<p>${l[3]}</p><textarea data-k="${id}" aria-label="Your answer" placeholder="Write your answer here"></textarea><details><summary>Show a hint</summary><p>${l[4]}</p></details><details><summary>Show a model answer</summary><p>${l[5]}</p></details><label><input type="checkbox" data-d="${t.p}d${i}"> I finished this task</label>`:`<p>${l[1]}</p><p class="ex"><strong>Example.</strong> ${l[2]}</p>`+media(k+"-"+(n+1)))+`</section>`}).join("");
+if(!pr)h+=`<a class="go" href="#${k}-practice">Practise these lessons</a>`;
+if(k==="research")h+=`<p class="soft">The water point examples are made up for teaching.</p>`}
+$("view").innerHTML=h;
+document.querySelectorAll("[data-k]").forEach(a=>{a.value=load(a.dataset.k);a.oninput=()=>save(a.dataset.k,a.value)});
+document.querySelectorAll("[data-d]").forEach(d=>{d.checked=load(d.dataset.d)==="1";d.onchange=()=>{save(d.dataset.d,d.checked?"1":"");$("count").textContent=done(t)}});
+const c=$("code");if(c){c.value=load("code")||"<h1>My study site</h1>\n<style>h1{color:teal}</style>\n<button onclick=\"this.textContent='Clicked'\">Click me</button>";const run=()=>{$("out").srcdoc=c.value};c.oninput=()=>{save("code",c.value);run()};run()}
+let n=0;const b=$("sharp");if(b)b.onclick=()=>{n=(n+1)%3;$("q").textContent=Q[n][0];$("why").textContent=Q[n][1];b.textContent=n===2?"Start over":"Sharpen this question"};
+scrollTo(0,0)}
+onhashchange=show;show();
+</script>
+</body>
+</html>
